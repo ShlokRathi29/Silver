@@ -1104,3 +1104,19 @@ html, body, #root { min-height: 100%; margin: 0; }
   font-size: 12.5px;
   overflow-x: auto;
 }
+
+.bulk-import-warnings {
+  margin: 10px 0 14px;
+  padding: 10px 14px;
+  border: 1px solid #e4d49c;
+  border-radius: 8px;
+  background: #fdf9e7;
+  color: #695414;
+  font-size: 13px;
+}
+
+.bulk-import-errors {
+  margin-top: 8px;
+  color: var(--admin-danger);
+  font-size: 13px;
+}

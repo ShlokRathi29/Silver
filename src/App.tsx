@@ -12,6 +12,7 @@ const Login = lazy(() => import("./pages/Login"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Creators = lazy(() => import("./pages/Creators"));
 const Gear = lazy(() => import("./pages/Gear"));
+const BulkImport = lazy(() => import("./pages/BulkImport"));
 const Feedback = lazy(() => import("./pages/Feedback"));
 const Team = lazy(() => import("./pages/Team"));
 
@@ -69,6 +70,15 @@ function App() {
               <span>Gear</span>
             </NavLink>
 
+            <NavLink to="/import" className={navItemClass}>
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M10 3.2v8.8" />
+                <path d="M6.8 6.4L10 3.2l3.2 3.2" />
+                <path d="M3.5 13.5v2.3a1.2 1.2 0 0 0 1.2 1.2h10.6a1.2 1.2 0 0 0 1.2-1.2v-2.3" />
+              </svg>
+              <span>Bulk Import</span>
+            </NavLink>
+
             <NavLink to="/feedback" className={navItemClass}>
               <svg viewBox="0 0 20 20" aria-hidden="true">
                 <path d="M3.5 4.2h13a1.5 1.5 0 0 1 1.5 1.5v7.6a1.5 1.5 0 0 1-1.5 1.5H8l-4 3v-3H3.5A1.5 1.5 0 0 1 2 13.3V5.7a1.5 1.5 0 0 1 1.5-1.5z" />
@@ -94,6 +104,7 @@ function App() {
               <Route path="/" element={<Dashboard />} />
               <Route path="/creators" element={<Creators />} />
               <Route path="/gear" element={<Gear />} />
+              <Route path="/import" element={<BulkImport />} />
               <Route path="/feedback" element={<Feedback />} />
               <Route path="/team" element={<Team />} />
               <Route path="*" element={<Navigate to="/" replace />} />
