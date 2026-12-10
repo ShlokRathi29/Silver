@@ -1,21 +1,7 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
-
-type Role =
-    | "owner"
-    | "admin"
-    | "editor"
-    | "researcher"
-    | "reviewer";
-
-type TeamMember = {
-    id: string;
-    full_name: string | null;
-    role: Role;
-    is_active: boolean;
-    created_at: string;
-    updated_at: string;
-};
+import { formatDate } from "../lib/utils";
+import type { TeamMember, TeamRole as Role } from "../types";
 
 const ALL_ROLES: Role[] = [
     "owner",
@@ -29,14 +15,6 @@ function formatRole(role: Role) {
     return role.charAt(0).toUpperCase() + role.slice(1);
 }
 
-function formatDate(date: string) {
-    return new Date(date).toLocaleDateString("en-IN", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-    });
-}
-
 export default function Team() {
     const [members, setMembers] = useState<TeamMember[]>([]);
     const [currentUserId, setCurrentUserId] = useState<string | null>(null);
@@ -47,10 +25,7 @@ export default function Team() {
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
 
-    async function loadTeam() {
-        setLoading(true);
-        setError("");
-
+    const fetchTeamData = useCallback(async () => {
         try {
             const {
                 data: { user },
@@ -97,16 +72,22 @@ export default function Team() {
             }
 
             setMembers((data || []) as TeamMember[]);
-        } catch (err: any) {
-            setError(err?.message || "Failed to load team.");
+        } catch (err: unknown) {
+            setError(err instanceof Error ? err.message : "Failed to load team.");
         } finally {
             setLoading(false);
         }
+    }, []);
+
+    async function loadTeam() {
+        setLoading(true);
+        setError("");
+        await fetchTeamData();
     }
 
     useEffect(() => {
-        loadTeam();
-    }, []);
+        void Promise.resolve().then(() => fetchTeamData());
+    }, [fetchTeamData]);
 
     async function updateMember(
         member: TeamMember,
@@ -288,7 +269,7 @@ export default function Team() {
 
                                 return (
                                     <TeamMemberRow
-                                        key={member.id}
+                                        key={`${member.id}-${member.role}-${member.is_active}`}
                                         member={member}
                                         currentRole={currentRole}
                                         canManage={canManage}
@@ -329,11 +310,6 @@ function TeamMemberRow({
 }: TeamMemberRowProps) {
     const [role, setRole] = useState<Role>(member.role);
     const [active, setActive] = useState(member.is_active);
-
-    useEffect(() => {
-        setRole(member.role);
-        setActive(member.is_active);
-    }, [member.role, member.is_active]);
 
     const hasChanges =
         role !== member.role || active !== member.is_active;

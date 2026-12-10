@@ -1051,3 +1051,56 @@ html, body, #root { min-height: 100%; margin: 0; }
     margin-bottom: 30px;
   }
 }
+
+
+/* Router links & new Gear / Feedback page helpers */
+.app-layout a.admin-nav-item {
+  box-sizing: border-box;
+  text-decoration: none;
+}
+
+.gear-creator-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--admin-border);
+  border-radius: 8px;
+  background: var(--admin-canvas);
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.gear-creator-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--admin-border);
+  border-radius: 999px;
+  background: var(--admin-panel);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.gear-subtext {
+  margin-top: 2px;
+  color: var(--admin-muted);
+  font-size: 12px;
+}
+
+.feedback-message-cell {
+  max-width: 380px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.feedback-sql-hint {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--admin-border);
+  background: var(--admin-canvas);
+  font-size: 12.5px;
+  overflow-x: auto;
+}

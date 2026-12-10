@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
+import { formatFollowers } from "../lib/utils";
 
 type Profile = {
   full_name: string | null;
@@ -165,26 +166,6 @@ export default function Dashboard() {
     await supabase.auth.signOut();
   }
 
-  function formatFollowers(value: number | null) {
-    if (value === null) {
-      return "—";
-    }
-
-    if (value >= 1_000_000_000) {
-      return `${(value / 1_000_000_000).toFixed(1)}B`;
-    }
-
-    if (value >= 1_000_000) {
-      return `${(value / 1_000_000).toFixed(1)}M`;
-    }
-
-    if (value >= 1_000) {
-      return `${(value / 1_000).toFixed(1)}K`;
-    }
-
-    return value.toLocaleString();
-  }
-
   return (
     <div className="page dashboard-page">
       {/* HEADER */}
@@ -249,9 +230,7 @@ export default function Dashboard() {
         {profile && (
           <div className="dashboard-role">
             <span>Role </span>
-            <strong className="inline-block px-2 py-1 ml-2 text-sm font-semibold text-gray-800 bg-gray-100 border border-gray-300 rounded">
-              {profile.role}
-            </strong>
+            <strong>{profile.role}</strong>
           </div>
         )}
 
