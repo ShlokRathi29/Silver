@@ -1,7 +1,6 @@
 import { lazy, Suspense } from "react";
 import {
   BrowserRouter,
-  Navigate,
   NavLink,
   Route,
   Routes,
@@ -15,6 +14,7 @@ const Gear = lazy(() => import("./pages/Gear"));
 const BulkImport = lazy(() => import("./pages/BulkImport"));
 const Feedback = lazy(() => import("./pages/Feedback"));
 const Team = lazy(() => import("./pages/Team"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 function navItemClass({ isActive }: { isActive: boolean }) {
   return isActive ? "admin-nav-item is-active" : "admin-nav-item";
@@ -107,7 +107,7 @@ function App() {
               <Route path="/import" element={<BulkImport />} />
               <Route path="/feedback" element={<Feedback />} />
               <Route path="/team" element={<Team />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
         </main>

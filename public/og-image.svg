@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="CreatorGear Workspace">
+  <rect width="1200" height="630" fill="#173333" />
+  <rect x="64" y="64" width="1072" height="502" rx="28" fill="#1d3d3d" stroke="#2f5757" stroke-width="2" />
+  <rect x="116" y="128" width="84" height="84" rx="20" fill="#b8e879" />
+  <text x="158" y="182" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="900" fill="#173333">CG</text>
+  <text x="116" y="295" font-family="system-ui, -apple-system, sans-serif" font-size="62" font-weight="700" fill="#ffffff">CreatorGear</text>
+  <text x="116" y="362" font-family="system-ui, -apple-system, sans-serif" font-size="30" fill="#c4d2ca">Manage creators, gear catalogs, affiliate links, and feedback.</text>
+  <rect x="116" y="428" width="248" height="52" rx="12" fill="#b8e879" />
+  <text x="240" y="462" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#173333">admin.creatorgear.app</text>
+</svg>

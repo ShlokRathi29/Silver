@@ -1,5 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
+import Breadcrumbs from "../components/Breadcrumbs";
+import PageMeta from "../components/PageMeta";
 import { supabase } from "../lib/supabase";
+
+const TEAM_BREADCRUMBS = [
+    { label: "Dashboard", to: "/" },
+    { label: "Team" },
+];
 import { formatDate } from "../lib/utils";
 import type { TeamMember, TeamRole as Role } from "../types";
 
@@ -174,6 +181,13 @@ export default function Team() {
     if (currentRole !== "owner" && currentRole !== "admin") {
         return (
             <div className="page">
+                <PageMeta
+                    title="Team"
+                    description="Manage CreatorGear team members, roles, and workspace access."
+                    path="/team"
+                    breadcrumbs={TEAM_BREADCRUMBS}
+                />
+                <Breadcrumbs items={TEAM_BREADCRUMBS} />
                 <div className="page-header">
                     <div>
                         <h1>Team</h1>
@@ -190,6 +204,13 @@ export default function Team() {
 
     return (
         <div className="page">
+            <PageMeta
+                title="Team"
+                description="Manage CreatorGear team members, roles, and workspace access."
+                path="/team"
+                breadcrumbs={TEAM_BREADCRUMBS}
+            />
+            <Breadcrumbs items={TEAM_BREADCRUMBS} />
             <div className="page-header">
                 <div>
                     <h1>Team</h1>

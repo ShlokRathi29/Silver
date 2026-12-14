@@ -1,0 +1,15 @@
+# CreatorGear
+
+> CreatorGear is a creator gear discovery and catalog management platform powered by Supabase.
+
+## Overview
+- Canonical Domain: https://admin.creatorgear.app
+- Purpose: Internal administration of creator profiles, gear/product catalogs, retailer affiliate links, bulk CSV imports, public user feedback, and team permissions.
+
+## Pages
+- `/` — Dashboard with catalog metrics and recently added creators
+- `/creators` — Creator profiles, linked gear, and publishing workflow
+- `/gear` — Standalone gear/product catalog and affiliate link management
+- `/import` — CSV bulk import with duplicate detection and draft defaults
+- `/feedback` — Public user feedback viewer
+- `/team` — Role-based team access management

@@ -1,5 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
+import Breadcrumbs from "../components/Breadcrumbs";
+import PageMeta from "../components/PageMeta";
 import { supabase } from "../lib/supabase";
+
+const GEAR_BREADCRUMBS = [
+  { label: "Dashboard", to: "/" },
+  { label: "Gear" },
+];
 import { createSlug, formatDate } from "../lib/utils";
 import type {
   AffiliateLinkForm,
@@ -404,7 +411,6 @@ export default function Gear() {
       await fetchGearData();
       closeForm();
     } catch (err) {
-      console.error(err);
       setError(err instanceof Error ? err.message : "Could not save gear.");
     } finally {
       setLoading(false);
@@ -458,7 +464,6 @@ export default function Gear() {
       setShowForm(true);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
-      console.error(err);
       setError(err instanceof Error ? err.message : "Could not load gear.");
     } finally {
       setLoading(false);
@@ -488,7 +493,6 @@ export default function Gear() {
       if (updateError) throw updateError;
       await fetchGearData();
     } catch (err) {
-      console.error(err);
       setError(
         err instanceof Error ? err.message : "Could not update gear status."
       );
@@ -527,7 +531,6 @@ export default function Gear() {
 
       await fetchGearData();
     } catch (err) {
-      console.error(err);
       setError(err instanceof Error ? err.message : "Could not remove gear.");
     } finally {
       setLoading(false);
@@ -553,6 +556,13 @@ export default function Gear() {
 
   return (
     <div className="page">
+      <PageMeta
+        title="Gear"
+        description="Add, edit, publish, and remove gear/products and retailer affiliate links in CreatorGear."
+        path="/gear"
+        breadcrumbs={GEAR_BREADCRUMBS}
+      />
+      <Breadcrumbs items={GEAR_BREADCRUMBS} />
       <div className="page-header">
         <div>
           <h1>Gear</h1>

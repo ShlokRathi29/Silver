@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import PageMeta from "../components/PageMeta";
 import { supabase } from "../lib/supabase";
 
 export default function Login() {
@@ -27,6 +28,11 @@ export default function Login() {
 
   return (
     <div className="login-page">
+      <PageMeta
+        title="Sign In"
+        description="Sign in to the CreatorGear workspace to manage creators, gear catalogs, and affiliate links."
+        path="/login"
+      />
       <div className="login-shell">
         <main className="login-panel">
           <div className="login-brand login-brand-compact">
@@ -36,7 +42,7 @@ export default function Login() {
 
           <div className="login-form-heading">
             <span className="login-eyebrow">ADMIN WORKSPACE</span>
-            <h2>Welcome back</h2>
+            <h1>Welcome back</h1>
             <p>Sign in to continue managing CreatorGear.</p>
           </div>
 

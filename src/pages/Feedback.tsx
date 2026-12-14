@@ -1,5 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
+import Breadcrumbs from "../components/Breadcrumbs";
+import PageMeta from "../components/PageMeta";
 import { supabase } from "../lib/supabase";
+
+const FEEDBACK_BREADCRUMBS = [
+  { label: "Dashboard", to: "/" },
+  { label: "Feedback" },
+];
 import { formatDate } from "../lib/utils";
 import type { FeedbackEntry } from "../types";
 
@@ -78,6 +85,13 @@ export default function Feedback() {
 
   return (
     <div className="page">
+      <PageMeta
+        title="Feedback"
+        description="Review public user feedback submitted from CreatorGear."
+        path="/feedback"
+        breadcrumbs={FEEDBACK_BREADCRUMBS}
+      />
+      <Breadcrumbs items={FEEDBACK_BREADCRUMBS} />
       <div className="page-header">
         <div>
           <h1>Feedback</h1>

@@ -1,5 +1,10 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import Breadcrumbs from "../components/Breadcrumbs";
+import PageMeta from "../components/PageMeta";
 import { supabase } from "../lib/supabase";
+
+const CREATORS_BREADCRUMBS = [{ label: "Dashboard", to: "/" }, { label: "Creators" }];
 
 type AffiliateLink = {
   id?: string;
@@ -1014,6 +1019,8 @@ export default function Creators() {
 
   return (
     <div className="page">
+      <PageMeta title="Creators" description="Manage creator profiles, attached gear, affiliate links, and publishing status in CreatorGear." path="/creators" breadcrumbs={CREATORS_BREADCRUMBS} />
+      <Breadcrumbs items={CREATORS_BREADCRUMBS} />
       <div className="page-header">
         <div>
           <h1>Creators</h1>
@@ -1024,18 +1031,21 @@ export default function Creators() {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={
-            showForm
-              ? closeForm
-              : openAddForm
-          }
-        >
+        <div className="dashboard-header-actions">
+          <Link to="/import" className="secondary-button header-link-button">Bulk Import</Link>
+          <button
+            type="button"
+            onClick={
+              showForm
+                ? closeForm
+                : openAddForm
+            }
+          >
           {showForm
             ? "Cancel"
             : "+ Add Creator"}
-        </button>
+          </button>
+        </div>
       </div>
 
       {/* ERROR */}

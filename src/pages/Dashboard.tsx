@@ -1,6 +1,11 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import Breadcrumbs from "../components/Breadcrumbs";
+import PageMeta from "../components/PageMeta";
 import { supabase } from "../lib/supabase";
 import { formatFollowers } from "../lib/utils";
+
+const DASHBOARD_BREADCRUMBS = [{ label: "Dashboard" }];
 
 type Profile = {
   full_name: string | null;
@@ -150,8 +155,6 @@ export default function Dashboard() {
 
       setRecentCreators(recentData || []);
     } catch (err) {
-      console.error(err);
-
       setError(
         err instanceof Error
           ? err.message
@@ -168,6 +171,13 @@ export default function Dashboard() {
 
   return (
     <div className="page dashboard-page">
+      <PageMeta
+        title="Dashboard"
+        description="Overview of your CreatorGear database, including creators, products, gear connections, and affiliate links."
+        path="/"
+        breadcrumbs={DASHBOARD_BREADCRUMBS}
+      />
+      <Breadcrumbs items={DASHBOARD_BREADCRUMBS} />
       {/* HEADER */}
 
       <div className="page-header">
@@ -239,7 +249,7 @@ export default function Dashboard() {
       {/* STATS */}
 
       <section className="dashboard-stats">
-        <div className="dashboard-stat-card">
+        <Link to="/creators" className="dashboard-stat-card dashboard-stat-link">
           <div className="dashboard-stat-label">
             Creators
           </div>
@@ -251,9 +261,9 @@ export default function Dashboard() {
           <div className="dashboard-stat-description">
             Creators in your database
           </div>
-        </div>
+        </Link>
 
-        <div className="dashboard-stat-card">
+        <Link to="/gear" className="dashboard-stat-card dashboard-stat-link">
           <div className="dashboard-stat-label">
             Products
           </div>
@@ -265,9 +275,9 @@ export default function Dashboard() {
           <div className="dashboard-stat-description">
             Gear and products tracked
           </div>
-        </div>
+        </Link>
 
-        <div className="dashboard-stat-card">
+        <Link to="/gear" className="dashboard-stat-card dashboard-stat-link">
           <div className="dashboard-stat-label">
             Gear Entries
           </div>
@@ -279,9 +289,9 @@ export default function Dashboard() {
           <div className="dashboard-stat-description">
             Creator-product connections
           </div>
-        </div>
+        </Link>
 
-        <div className="dashboard-stat-card">
+        <Link to="/import" className="dashboard-stat-card dashboard-stat-link">
           <div className="dashboard-stat-label">
             Affiliate Links
           </div>
@@ -291,9 +301,9 @@ export default function Dashboard() {
           </div>
 
           <div className="dashboard-stat-description">
-            Active shopping links
+            Active shopping links (Bulk Import →)
           </div>
-        </div>
+        </Link>
       </section>
 
       {/* RECENT CREATORS */}

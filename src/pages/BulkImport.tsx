@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
+import Breadcrumbs from "../components/Breadcrumbs";
+import PageMeta from "../components/PageMeta";
 import {
   groupRowsByCreator,
   parseCreatorCsv,
@@ -361,8 +363,21 @@ export default function BulkImport() {
     setImporting(false);
   }
 
+  const IMPORT_BREADCRUMBS = [
+    { label: "Dashboard", to: "/" },
+    { label: "Creators", to: "/creators" },
+    { label: "Bulk Import" },
+  ];
+
   return (
     <div className="page">
+      <PageMeta
+        title="Bulk Import"
+        description="Bulk import creators, gear, and product links from CSV with automatic duplicate skipping."
+        path="/import"
+        breadcrumbs={IMPORT_BREADCRUMBS}
+      />
+      <Breadcrumbs items={IMPORT_BREADCRUMBS} />
       <div className="page-header">
         <div>
           <h1>Bulk Import</h1>
