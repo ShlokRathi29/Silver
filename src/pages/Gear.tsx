@@ -456,6 +456,7 @@ export default function Gear() {
       setSelectedCreatorIds(linkedCreatorIds);
       setInitialCreatorIds(linkedCreatorIds);
       setShowForm(true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
       console.error(err);
       setError(err instanceof Error ? err.message : "Could not load gear.");

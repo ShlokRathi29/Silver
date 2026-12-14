@@ -952,6 +952,7 @@ export default function Creators() {
 
       setEditingCreatorId(creator.id);
       setShowForm(true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
       console.error(err);
 
